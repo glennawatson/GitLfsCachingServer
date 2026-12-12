@@ -22,7 +22,7 @@ jobs:
       actions: read
       packages: read
       security-events: write
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@d7aa2819f767c1c89976cb768059bd7a39e6d058 # main
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@b6db5397d4c9498202bd71a5ffce8869b0728d2b # main
     with:
       solutionFile: GitLfsCachingServer.slnx
       csharpRunsOn: ubuntu-latest
