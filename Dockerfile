@@ -1,5 +1,5 @@
 # Builds the caching server as a Native AOT binary and runs it on a chiseled Ubuntu image with no shell or package manager.
-FROM mcr.microsoft.com/dotnet/sdk:11.0-resolute-aot@sha256:a0a791b4c4c8256cd3dcb83006c110222cfdd806fbce556604ccf8da02b24bff AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0-resolute-aot@sha256:dcff5b9a2df3503e29e1c906b9ae75644083efc2d4ee723070320a59c7d153f9 AS build
 ARG TARGETARCH
 WORKDIR /source
 COPY .editorconfig stylecop.json ./
@@ -14,7 +14,7 @@ RUN dotnet publish src/GitLfs.CachingServer/GitLfs.CachingServer.csproj \
 # The runtime image has no shell, so the cache folder is created here and copied across with the app user as owner.
 RUN mkdir /data
 
-FROM mcr.microsoft.com/dotnet/runtime-deps:11.0-resolute-chiseled@sha256:84a3c075e0dac9556c0f49a46ecc196dba0289e5b29b4b2eb9a655d94495819b
+FROM mcr.microsoft.com/dotnet/runtime-deps:11.0-resolute-chiseled@sha256:35afbb04b2c3bef1648e794eec329de7124c1bc492fcfd3e600dbd704e5e8f90
 WORKDIR /app
 COPY --from=build /app/GitLfs.CachingServer /app/appsettings.json ./
 COPY --from=build --chown=$APP_UID /data /data
