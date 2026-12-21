@@ -1,5 +1,5 @@
 # Builds the caching server as a Native AOT binary and runs it on a chiseled Ubuntu image with no shell or package manager.
-FROM mcr.microsoft.com/dotnet/sdk:11.0-resolute-aot@sha256:dcff5b9a2df3503e29e1c906b9ae75644083efc2d4ee723070320a59c7d153f9 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0-resolute-aot@sha256:547160aa4fcc8db1102b1e06d5765411a8b17ebc889db25da513428ad74b3bb7 AS build
 ARG TARGETARCH
 WORKDIR /source
 COPY .editorconfig stylecop.json ./
